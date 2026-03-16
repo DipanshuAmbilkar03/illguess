@@ -1,0 +1,325 @@
+:root {
+  --bg: #0f0f0f;
+  --bg-deep: #080808;
+  --panel: #171717;
+  --panel-inner: #121212;
+  --gold: #d4af37;
+  --gold-dark: #c89b3c;
+  --orange: #ff8c42;
+  --text: #f3e3ba;
+  --muted: #b89e63;
+  --line-soft: rgba(212, 175, 55, 0.28);
+  --line-strong: rgba(212, 175, 55, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(200, 155, 60, 0.1), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(255, 140, 66, 0.08), transparent 40%),
+    linear-gradient(155deg, var(--bg-deep), #131313 55%, var(--bg));
+}
+
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 14px;
+}
+
+.mobile-frame {
+  width: min(420px, 100%);
+  background:
+    linear-gradient(180deg, rgba(212, 175, 55, 0.05), transparent 14%),
+    var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 28px;
+  padding: 24px 18px 20px;
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(255, 140, 66, 0.12) inset,
+    0 26px 60px rgba(0, 0, 0, 0.6),
+    0 0 24px rgba(212, 175, 55, 0.08);
+}
+
+.mobile-frame::before,
+.mobile-frame::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line-soft);
+  pointer-events: none;
+}
+
+.mobile-frame::before {
+  top: 12px;
+  left: 12px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.mobile-frame::after {
+  right: 12px;
+  bottom: 12px;
+  border-left: none;
+  border-top: none;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.deco-line {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.75;
+}
+
+.title {
+  margin: 10px 0 2px;
+  font-family: "Cinzel", "Playfair Display", serif;
+  font-size: clamp(2.1rem, 9vw, 2.6rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 0 18px rgba(212, 175, 55, 0.2);
+}
+
+.subtitle {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.content {
+  min-height: 198px;
+  background: var(--panel-inner);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 18px 14px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.content::before,
+.content::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--gold-dark);
+  opacity: 0.72;
+}
+
+.content::before {
+  top: 10px;
+  right: 10px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.content::after {
+  left: 10px;
+  bottom: 10px;
+  border-right: none;
+  border-top: none;
+}
+
+.question-panel,
+.result-panel,
+.state-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  animation: fade-in 240ms ease;
+}
+
+.question,
+.result-title {
+  margin: 0;
+  font-size: clamp(1.18rem, 4.8vw, 1.45rem);
+  line-height: 1.4;
+  color: #f8ebcc;
+}
+
+.result-name {
+  margin: 0;
+  font-family: "Cinzel", "Playfair Display", serif;
+  font-size: clamp(1.36rem, 5.8vw, 1.76rem);
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.progress,
+.meta,
+.result-meta {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.progress-bar {
+  width: min(260px, 88%);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(212, 175, 55, 0.33);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #b08b2f, var(--gold));
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+  transition: width 260ms ease;
+}
+
+.divider {
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+  margin: 4px 0;
+}
+
+.actions {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+#question-actions {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+#guess-actions {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.btn {
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 11px 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-family: "Cinzel", "Playfair Display", serif;
+  transition: transform 140ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-choice,
+.btn-accent,
+.btn-restart {
+  background: linear-gradient(180deg, #161616, #0d0d0d);
+  border: 1px solid var(--gold-dark);
+  color: #f6e9c8;
+  box-shadow: 0 0 0 1px rgba(255, 140, 66, 0.08) inset;
+}
+
+.btn-choice:hover,
+.btn-accent:hover,
+.btn-restart:hover {
+  background: linear-gradient(180deg, #ff9b56, var(--orange));
+  color: #1a1307;
+  box-shadow: 0 0 16px rgba(255, 140, 66, 0.35);
+}
+
+.wrong-guess {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: rgba(16, 16, 16, 0.85);
+  display: grid;
+  gap: 10px;
+  animation: fade-in 220ms ease;
+}
+
+.wrong-guess label {
+  font-family: "Cinzel", "Playfair Display", serif;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+.wrong-guess input {
+  width: 100%;
+  border: 1px solid var(--gold-dark);
+  border-radius: 10px;
+  background: #0f0f0f;
+  color: #f7eccc;
+  padding: 10px 12px;
+  font-family: "Playfair Display", serif;
+  font-size: 1rem;
+}
+
+.wrong-guess input:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 2px rgba(255, 140, 66, 0.25);
+}
+
+.btn-restart {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 460px) {
+  .mobile-frame {
+    border-radius: 20px;
+    padding: 20px 14px 16px;
+  }
+
+  #question-actions,
+  #guess-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .subtitle {
+    font-size: 0.76rem;
+  }
+
+  .btn {
+    min-height: 46px;
+  }
+}

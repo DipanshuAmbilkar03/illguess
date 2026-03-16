@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IllGuess</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="stage">
+    <section class="mobile-frame" aria-label="IllGuess game panel">
+      <header class="hero">
+        <div class="deco-line"></div>
+        <h1 class="title">IllGuess</h1>
+        <p class="subtitle">A Luxurious Character Guessing Experience</p>
+        <div class="deco-line"></div>
+      </header>
+
+      <div id="content" class="content" aria-live="polite"></div>
+
+      <div id="question-actions" class="actions hidden">
+        <button id="yes-btn" class="btn btn-choice" type="button">Yes</button>
+        <button id="no-btn" class="btn btn-choice" type="button">No</button>
+        <button id="dk-btn" class="btn btn-choice" type="button">Don't Know</button>
+      </div>
+
+      <div id="guess-actions" class="actions hidden">
+        <button id="correct-btn" class="btn btn-choice" type="button">Correct</button>
+        <button id="wrong-btn" class="btn btn-choice" type="button">Wrong</button>
+      </div>
+
+      <div id="wrong-guess-panel" class="hidden wrong-guess">
+        <label for="actual-name">Who was your character?</label>
+        <input id="actual-name" type="text" placeholder="Enter character name">
+        <button id="submit-actual-btn" class="btn btn-accent" type="button">Submit</button>
+      </div>
+
+      <button id="restart-btn" class="btn btn-restart hidden" type="button">Play Again</button>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
